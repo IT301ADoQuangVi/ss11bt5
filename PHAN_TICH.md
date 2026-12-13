@@ -58,15 +58,15 @@ Chạy `python main.py`, chọn chức năng 4 để lấy số đo thực tế.
 
 | n | list.pop(0) (ms) | LinkedQueue (ms) | deque (ms) |
 |---:|---:|---:|---:|
-| 20.000 | Ghi số đo khi chạy | Ghi số đo khi chạy | Ghi số đo khi chạy |
-| 40.000 | Ghi số đo khi chạy | Ghi số đo khi chạy | Ghi số đo khi chạy |
-| 80.000 | Ghi số đo khi chạy | Ghi số đo khi chạy | Ghi số đo khi chạy |
+| 20.000 | 40,2 | 1,6 | 0,6 |
+| 40.000 | 141,7 | 3,6 | 0,9 |
+| 80.000 | 550,5 | 6,6 | 1,7 |
 
-Tỉ lệ tăng khi n gấp đôi: ghi bằng cách chia thời gian hàng sau cho hàng trước ở từng cột. List pop đầu thường tăng gần bốn lần; LinkedQueue và deque thường tăng gần hai lần vì tổng thời gian tuyến tính. Kết quả thực tế có thể dao động do độ phân giải đồng hồ và tải hệ thống.
+Số đo được lấy trong môi trường Python 3.13.5 (Linux). Khi n tăng gấp đôi, tỉ lệ thời gian theo từng khoảng 20.000 → 40.000 và 40.000 → 80.000 lần lượt là: list khoảng 3,52x và 3,88x; LinkedQueue khoảng 2,32x và 1,83x; deque khoảng 1,63x và 1,93x. List tiến gần xu hướng bốn lần, hai cách lấy đầu O(1) tiến gần xu hướng hai lần. Kết quả thực tế dao động theo CPU, phiên bản Python và tải hệ thống.
 
 ### Bộ nhớ
 
-Chức năng 4 gọi `memory_report(80000)`, dùng `sys.getsizeof` trên list và deque được tạo ngay trên máy đang chạy. Ghi hai số byte thực tế được in ra tại đây. Đây là bộ nhớ của cấu trúc chứa tham chiếu, không bao gồm bộ nhớ của từng đối tượng phần tử.
+Đo bằng `sys.getsizeof` với 80.000 số nguyên trong môi trường Python 3.13.5: list **640.056 byte**, deque **660.760 byte**. Đây là bộ nhớ của cấu trúc chứa tham chiếu, không bao gồm bộ nhớ của từng đối tượng phần tử. Deque trong lần đo này lớn hơn list 20.704 byte.
 
 ## 6. So sánh và kết luận
 
